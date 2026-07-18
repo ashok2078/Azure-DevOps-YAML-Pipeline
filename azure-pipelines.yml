@@ -1,8 +1,11 @@
 trigger:
 - main
 
-pool:
+variables:
   vmImage: 'ubuntu-latest'
+
+pool:
+  vmImage: $(vmImage)
 
 stages:
 
@@ -11,6 +14,10 @@ stages:
   - job: Build
     steps:
     - checkout: self
+
+    - script: |
+        echo "Running on $(vmImage)"
+      displayName: 'Show Agent'
 
     - script: terraform version
       displayName: 'Terraform Version'
